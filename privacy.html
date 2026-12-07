@@ -225,7 +225,7 @@
     <div class="plate-row">
       <div class="plate-item">
         <span class="label">Effective</span>
-        <span class="value">2026-10-31</span>
+        <span class="value">2026-12-07</span>
       </div>
       <div class="plate-item">
         <span class="label">Applies to</span>
@@ -257,7 +257,7 @@
   <section id="overview">
     <h2><span class="num">01</span> Overview</h2>
     <p>PDR Viewer is built to run entirely on your own device. It doesn&rsquo;t have a server, doesn&rsquo;t ask you to create an account, and doesn&rsquo;t collect analytics, usage statistics, advertising identifiers, or crash reports of any kind. Almost everything the app does &mdash; decoding telemetry, building lap comparisons, syncing video, computing stats &mdash; happens locally on your Mac or iPad and never leaves it.</p>
-    <p>The one feature that can send data off your device is the optional AI coaching summary, and even that only runs when you ask for it, after you&rsquo;ve given permission for the provider you chose. The sections below explain exactly what that involves.</p>
+    <p>The app only connects to the internet when you ask it to: to send the optional AI coaching summary to the provider you chose (after you&rsquo;ve given that provider permission), or to browse and download community track maps from GitHub. The sections below explain exactly what each of those involves.</p>
   </section>
 
   <section id="files">
@@ -276,14 +276,14 @@
       </div>
       <div class="spec-row">
         <div class="k">OLLAMA</div>
-        <div class="v"><p>Runs against a language model on your own computer or local network. Nothing leaves your local network.</p></div>
+        <div class="v"><p>Sends the same lap summary to the Ollama server address you enter in Coaching Settings &mdash; by default Ollama on the same computer, or another computer on your local network. No API key is used. As long as that address is your own computer or local network, nothing leaves your network; if you enter the address of a server somewhere else, the summary goes to that server.</p></div>
       </div>
       <div class="spec-row">
         <div class="k">APPLE&nbsp;INTELLIGENCE</div>
         <div class="v"><p>Processed entirely on-device using Apple&rsquo;s on-device model. No network request is made at all.</p></div>
       </div>
     </div>
-    <p>Nothing is sent until you tap Generate. The first time you use a cloud provider, the app asks for your permission to send it your lap summary, and asks again for each different cloud provider. You can withdraw that permission at any time with <strong>Reset AI data-sharing permissions</strong> in Coaching Settings, or switch to Ollama or Apple Intelligence to keep everything on your own devices.</p>
+    <p>Nothing is sent until you tap Generate. The first time you use a cloud provider, the app asks for your permission to send it your lap summary, and asks again for each different cloud provider. You can withdraw that permission at any time with <strong>Reset AI data-sharing permissions</strong> in Coaching Settings, or switch to Apple Intelligence, or to Ollama running on your own computer or local network, to keep everything on your own devices.</p>
   </section>
 
   <section id="keys">
@@ -293,15 +293,25 @@
 
   <section id="prefs">
     <h2><span class="num">05</span> App preferences and local storage</h2>
-    <p>Browsing community track maps fetches a public list of track files from GitHub. That request sends no personal information &mdash; it's an ordinary download of a public file. Submitting a track of your own is always initiated by you, and you choose what name and credit to include.</p>
-    <p>Settings like your chosen units, language, coaching provider, and recently used track/session files are stored locally on your device so the app remembers them between launches. None of this is synced to a server or shared with anyone.</p>
+    <p>The app keeps a small amount of data on your device so it remembers things between launches:</p>
+    <ul class="plain">
+      <li>Settings: units, number and time format, language, and your coaching provider, model, and Ollama server address.</li>
+      <li>Your recent track/session combinations, and saved access to the track and session library folders you picked, so you don&rsquo;t have to pick them again.</li>
+      <li>Any corner edits you make in AI Coaching, saved per track name.</li>
+      <li>Whether you&rsquo;ve accepted the AI Coaching disclaimer, and which cloud providers you&rsquo;ve allowed to receive your lap summary.</li>
+      <li>Small display preferences, such as the picture-in-picture video position and whether video is muted.</li>
+    </ul>
+    <p>None of this is synced to a server or shared with anyone. Deleting the app removes it.</p>
+    <p>Browsing community track maps downloads a public list of track files, and any track you choose, from GitHub. The app adds no personal information to those requests, but like any web request they reach GitHub&rsquo;s servers, which see your IP address. Downloaded tracks are saved into your own track library folder.</p>
+    <p>Submitting a track of your own is always initiated by you: the app saves the track file where you choose and opens a pre-filled submission page on GitHub in your browser. Nothing is uploaded by the app itself. If you go ahead, you post it under your own GitHub account, it is publicly visible, and you choose what name and credit to include.</p>
   </section>
 
   <section id="bugreports">
     <h2><span class="num">06</span> Bug reports you choose to send</h2>
     <p>The app can generate a diagnostic report to help track down a problem. Nothing is collected or transmitted automatically &mdash; a report is only created when you ask for one, and only leaves your device if you choose to send it.</p>
-    <p>A report contains your app and OS version, the app&rsquo;s current state (which track and session files are selected, lap counts and times), the folder locations of your track and session libraries, and anything you type into the description box. Because those folder paths are shown in full, they may include your computer&rsquo;s account name. If you&rsquo;d rather not share that, you can edit the report file before sending it, or describe the problem in an email without attaching it.</p>
-    <p>If you leave &ldquo;Include current lap data&rdquo; checked, the report also contains the decoded telemetry for the laps currently loaded &mdash; lap times, speed, braking, and GPS coordinates from those laps. Uncheck it if you don&rsquo;t want that included.</p>
+    <p>A report contains your app and OS version, your device type (on iPad), how much memory the app is using, the app&rsquo;s current state (which track and session files are selected, lap counts and times), the folder locations of your track and session libraries, and anything you type into the description box. Because those folder paths are shown in full, they may include your computer&rsquo;s account name. If you&rsquo;d rather not share that, you can edit the report file before sending it, or describe the problem in an email without attaching it.</p>
+    <p>&ldquo;Include current lap data&rdquo; is checked by default. While it&rsquo;s checked, the report also includes a second file with the decoded telemetry for every lap currently loaded &mdash; lap times and timing along each lap, every recorded channel (speed, throttle, brake, gear, RPM, steering, g-forces, altitude, temperatures, pressures, fuel level, and battery voltage), each lap&rsquo;s session name, and the date of its session file. It doesn&rsquo;t include GPS coordinates. Uncheck it if you don&rsquo;t want that included.</p>
+    <p>The report files are written to the app&rsquo;s temporary folder on your device until you save or share them.</p>
     <p>Reports are sent by you, to the developer, using whatever method you pick (email, AirDrop, or a public issue tracker). Anything you attach to a public issue tracker is publicly visible; email is private. Reports are used only to diagnose the problem you reported.</p>
   </section>
 
@@ -323,6 +333,10 @@
       <li><a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI Privacy Policy</a></li>
       <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
     </ul>
+    <p>Community track maps are downloaded from GitHub, and track submissions and public bug reports are made on GitHub in your browser. GitHub&rsquo;s own privacy statement covers those:</p>
+    <ul class="plain">
+      <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a></li>
+    </ul>
   </section>
 
   <section id="children">
@@ -342,7 +356,7 @@
 
   <footer>
     <span>PDR Viewer &mdash; Privacy Policy</span>
-    <span>Effective 2026-10-31</span>
+    <span>Effective 2026-12-07</span>
   </footer>
 
 </div>
