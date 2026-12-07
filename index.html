@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- CSP allows only the <style> block below, by hash. If you edit that CSS, update the hash:
+     python3 -c "import re,hashlib,base64,sys;s=open(sys.argv[1]).read();print(base64.b64encode(hashlib.sha256(re.search(r'<style>(.*?)</style>',s,re.S).group(1).encode()).digest()).decode())" FILE.html -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-J64BOKQX/u0q5IVeDEpil+ApcV25YoS6zM8r6lYqU9E='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDR Viewer Support</title>
 <style>
@@ -57,6 +61,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     font-size: 0.95rem;
   }
+  .plate-intro { margin: 0; }
   .rule {
     height: 2px; border: none; margin: 2.5rem 0;
     background: linear-gradient(90deg, var(--accent), transparent 55%);
@@ -72,13 +77,13 @@
 </style>
 </head>
 <body>
-<div class="page">
+<main class="page">
 
   <div class="eyebrow">Support</div>
   <h1>PDR Viewer</h1>
 
   <div class="plate">
-    <p style="margin:0;">A Mac and iPad app for reviewing GM Performance Data Recorder telemetry from track days &mdash; lap comparison, video sync, corner-by-corner analysis, and vehicle stats.</p>
+    <p class="plate-intro">A Mac and iPad app for reviewing GM Performance Data Recorder telemetry from track days &mdash; lap comparison, video sync, corner-by-corner analysis, and vehicle stats.</p>
   </div>
 
   <hr class="rule">
@@ -98,15 +103,17 @@
 
   <section>
     <h2>Legal</h2>
+    <nav aria-label="Legal">
     <ul>
       <li><a href="privacy.html">Privacy Policy</a></li>
       <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
     </ul>
+    </nav>
     <p>PDR Viewer is an independent app and is not affiliated with, endorsed by, or sponsored by any vehicle manufacturer.</p>
   </section>
 
   <footer>PDR Viewer &mdash; Support</footer>
 
-</div>
+</main>
 </body>
 </html>

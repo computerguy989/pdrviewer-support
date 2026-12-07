@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- CSP allows only the <style> block below, by hash. If you edit that CSS, update the hash:
+     python3 -c "import re,hashlib,base64,sys;s=open(sys.argv[1]).read();print(base64.b64encode(hashlib.sha256(re.search(r'<style>(.*?)</style>',s,re.S).group(1).encode()).digest()).decode())" FILE.html -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-QlLTFMYiwnD9oz+7eGjhwPEpuwoLl08OYOkzEKyDE4k='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDR Viewer Terms &amp; Disclaimer</title>
 <style>
@@ -96,6 +100,11 @@
     padding: 1.5rem 1.75rem;
     margin-top: 1.75rem;
   }
+  .plate-intro {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
   .plate-row {
     display: flex;
     flex-wrap: wrap;
@@ -189,13 +198,13 @@
 </style>
 </head>
 <body>
-<div class="page">
+<main class="page">
 
   <div class="eyebrow">Terms &amp; Disclaimer</div>
   <h1>PDR Viewer</h1>
 
   <div class="plate">
-    <p class="muted" style="margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem;">
+    <p class="muted plate-intro">
       These terms cover your use of PDR Viewer, including the optional AI Coaching feature. Read this alongside the <a href="privacy.html">Privacy Policy</a>, which covers how data is handled.
     </p>
     <div class="plate-row">
@@ -216,6 +225,7 @@
 
   <hr class="rule">
 
+  <nav aria-label="Contents">
   <ol class="toc">
     <li><span class="num">01</span><a href="#acceptance">Acceptance of these terms</a></li>
     <li><span class="num">02</span><a href="#coaching">AI Coaching disclaimer</a></li>
@@ -226,6 +236,7 @@
     <li><span class="num">07</span><a href="#changes">Changes to these terms</a></li>
     <li><span class="num">08</span><a href="#contact">Contact</a></li>
   </ol>
+  </nav>
 
   <section id="acceptance">
     <h2><span class="num">01</span> Acceptance of these terms</h2>
@@ -276,6 +287,6 @@
     <span>Effective 2026-08-17</span>
   </footer>
 
-</div>
+</main>
 </body>
 </html>
